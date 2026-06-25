@@ -87,7 +87,7 @@ def parsear_e_validar_entrada(entrada_bruta: str) -> list[ParDados]:
 
     if len(linhas_restantes) < linhas_esperadas:
         raise ErroEntradaInvalida(
-            f"Foram encontradas '{len(linhas_restantes)}', mas eram esperadas {linhas_esperadas}' linhas de sequências (2 por conjunto, para D = {d})."
+            f"Foram encontradas '{len(linhas_restantes)}', mas eram esperadas '{linhas_esperadas}' linhas de sequências (2 por conjunto, para D = {d})."
         )
      
     pares: list[ParDados] = []

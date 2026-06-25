@@ -58,7 +58,12 @@ body {
   gap: 16px;
 }
 
-label,
+label {
+  display: grid;
+  gap: 8px;
+  position: relative; /* ancora o balao de erro */
+}
+
 fieldset {
   display: grid;
   gap: 8px;
@@ -89,3 +94,43 @@ pre {
   white-space: pre-wrap;
 }
 
+ /*--- Validacao de campos -------------------------------------------- */
+ 
+.campo-invalido {
+  border-color: var(--erro);
+  outline-color: var(--erro);
+}
+ 
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* Balao dentro do fluxo normal — nao flutua, nao fica escondido */
+.campo-erro {
+  display: none;
+  position: relative;
+  background: var(--erro-fundo);
+  color: var(--erro);
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+ 
+/* setinha apontando para cima, em direcao ao input */
+.campo-erro::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 18px;
+  border: 6px solid transparent;
+  border-top: none;
+  border-bottom-color: var(--erro);
+}
+ 
+/* aparece com animacao assim que recebe texto */
+.campo-erro:not(:empty) {
+  display: block;
+  animation: surgir 0.2s ease forwards;
+}
